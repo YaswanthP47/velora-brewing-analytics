@@ -1,0 +1,4 @@
+cluster,segment,customers,monetary_median,frequency_median,recency_median,avg_order_value_median,cancel_rate,share_pct
+2,Active core,388,12955.3,7.0,97.5,1873.9,0.1,65.0
+0,Lapsed customers,114,7505.1,4.0,476.5,1957.2,0.2,19.0
+1,Small-order customers,96,3969.9,4.0,188.5,980.2,0.2,16.0

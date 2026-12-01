@@ -34,6 +34,7 @@ Goal: Excel -> Python -> SQL -> EDA -> Cleaning -> Statistics -> ML -> NLP/GenAI
 - [x] Step 5: EDA and visualization
 - [x] Step 6: Data cleaning and preprocessing
 - [x] Step 7: Statistics and Feature Engineering
+- [x] Step 8: Machine Learning
 
 ## Known data issues (found in Step 2 validation)
 
@@ -147,3 +148,25 @@ python src/run_features.py      # 5 feature tables -> data/features/
 - Lag features carry almost no signal: "same as last month" is a worse forecast than the product average.
 
 ![Test overview](reports/figures/fig23_test_overview.png)
+
+## Machine Learning (Step 8)
+
+Report: [reports/ml_report.md](reports/ml_report.md) | Notebook: [notebooks/05_machine_learning.ipynb](notebooks/05_machine_learning.ipynb)
+
+**How to run:**
+
+```
+python src/test_ml.py    # 24 checks (leakage, split, metrics)
+python src/run_ml.py     # all models and the report (2-3 minutes)
+```
+
+**Method:** time-based split (train 2023-2025, test 2026), rolling-origin and repeated cross-validation, every model compared with a simple baseline, and intervals for whether a model is _reliably_ better.
+
+### Results
+
+- **Demand:** no model beats "product average x seasonal index" (error 1,440 units); best R2 is 0.07.
+- **QC after the test:** feature engineering lifts AUC from 0.53 to 0.87 (logistic) and 0.88 to 1.00 (trees); the explicit specification rule (99.4%) is the better tool.
+- **QC before the test:** no model beats guessing (AUC 0.47 to 0.49).
+- **Customers:** 3 behavioural segments (Active core 65%, Lapsed 19%, Small-order 16%) that beat a noise baseline.
+
+![QC feature sets](reports/figures/fig29_qc_feature_sets.png)
